@@ -85,7 +85,7 @@ export const DiceTray: React.FC = () => {
 
   return (
     <div
-      className={`relative backdrop-blur-md p-2 sm:p-2.5 rounded-xl flex flex-col gap-1 ${
+      className={`relative w-full sm:min-w-[24rem] lg:min-w-[25.5rem] backdrop-blur-md p-2 sm:p-2.5 rounded-xl flex flex-col gap-1 ${
         isSengoku
           ? 'gui-dice-tray'
           : 'bg-dungeon-surface/90 border border-dungeon-border shadow-2xl'
@@ -162,13 +162,13 @@ export const DiceTray: React.FC = () => {
       {/* Aligned 6-column caption strip matching exact tray compartment centers */}
       <div
         className={`w-full max-w-[26.5rem] grid grid-cols-6 ${
-          isSengoku ? 'pl-[6.7%] pr-[4.8%] gap-0' : 'px-1.5 gap-1.5 sm:gap-2'
-        } text-[10px] font-mono text-amber-200/85 text-center capitalize`}
+          isSengoku ? 'pl-[6.7%] pr-[4.8%] gap-1' : 'px-1.5 gap-1.5 sm:gap-2'
+        } text-[9px] font-mono tracking-tight text-amber-200/85 text-center capitalize`}
       >
         {dicePool.dice.map((die) => (
           <span
             key={`lbl-${die.id}`}
-            className={consumedDieIds.includes(die.id) ? 'opacity-55 line-through' : 'font-semibold'}
+            className={`px-0.5 truncate ${consumedDieIds.includes(die.id) ? 'opacity-55 line-through' : 'font-semibold'}`}
           >
             {ptSymbol[die.symbol]}
           </span>

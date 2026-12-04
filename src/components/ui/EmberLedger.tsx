@@ -57,11 +57,11 @@ const HeroPortraitAvatar: React.FC<HeroPortraitAvatarProps> = ({
   const ringBorder = isSengoku ? 'border-amber-500/85' : 'border-sky-400/70';
 
   if (srcStage === 'crest') {
-    return <HeroCrestSvg classType={classType} className="w-12 h-12" />;
+    return <HeroCrestSvg classType={classType} className="w-10 h-10" />;
   }
 
   return (
-    <div className="relative w-12 h-12 shrink-0">
+    <div className="relative w-10 h-10 shrink-0">
       <img
         src={activeSrc}
         alt={`Retrato de ${name}`}
@@ -71,7 +71,7 @@ const HeroPortraitAvatar: React.FC<HeroPortraitAvatarProps> = ({
             prev === 'primary' && portraitUrl !== fallbackUrl ? 'secondary' : 'crest'
           )
         }
-        className={`w-12 h-12 rounded-md border-2 object-cover shadow-md bg-stone-950 ${ringBorder}`}
+        className={`w-10 h-10 rounded-md border-2 object-cover shadow-md bg-stone-950 ${ringBorder}`}
       />
       <div className="absolute -bottom-1 -right-1 rounded-full bg-stone-950/95 p-0.5 shadow border border-amber-700/60">
         <HeroCrestSvg classType={classType} className="w-3.5 h-3.5" />
@@ -312,16 +312,16 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
       aria-label="The Ember Measure — Comitiva e Missões"
       className={`fixed inset-y-0 left-0 w-[min(23.5rem,94vw)] z-40 flex flex-col justify-between overflow-y-auto overflow-x-hidden no-scrollbar ${
         isSengoku
-          ? 'gui-sidebar-panel p-2 text-amber-50'
+          ? 'gui-sidebar-panel px-2 py-1.5 text-amber-50'
           : 'bg-dungeon-bg/95 backdrop-blur-xl border-r border-dungeon-border p-3 shadow-2xl text-stone-200'
       }`}
     >
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         {/* Top Banner + Close Action */}
         <div
           className={`relative flex items-center justify-center rounded-lg px-7 ${
             isSengoku
-              ? 'gui-title-banner min-h-[2.25rem] py-1'
+              ? 'gui-title-banner min-h-[1.9rem] py-0.5'
               : 'pb-2 border-b border-dungeon-border'
           }`}
         >
@@ -340,7 +340,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
         {/* Party Power, Actions & Mastery */}
         <div
-          className={`px-2 py-1 rounded-lg border flex items-center justify-between gap-1.5 tabular-nums ${
+          className={`px-2 py-0.5 rounded-lg border flex items-center justify-between gap-1.5 tabular-nums ${
             isSengoku
               ? 'bg-[#120d0a]/90 border-amber-800/60 text-amber-100'
               : 'bg-dungeon-surface border-dungeon-border text-stone-200'
@@ -361,7 +361,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                 Poder Bélico
               </span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="font-serif text-lg font-bold leading-none text-amber-100">
+                <span className="font-serif text-base font-bold leading-none text-amber-100">
                   {powerBreakdown.partyPower}
                 </span>
                 {powerBreakdown.katanaBonus > 0 && (
@@ -403,7 +403,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
         </div>
 
         {/* Heroes — 2x2 Portrait Showcase Grid */}
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-2 gap-1">
           {heroList.map((hero) => {
             const heroState = party.heroes[hero.classType];
             const isMax = heroState.level >= heroState.maxLevel;
@@ -412,7 +412,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
             return (
               <div
                 key={hero.classType}
-                className={`gui-hero-card ${hero.cardClass} p-1.5 rounded-lg flex flex-col justify-between gap-1`}
+                className={`gui-hero-card ${hero.cardClass} px-1.5 py-1 rounded-lg flex flex-col justify-between gap-1`}
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <HeroPortraitAvatar
@@ -463,7 +463,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
         {/* Potion Checkboxes & Bonus Icons */}
         <div
-          className={`space-y-1 pt-1 border-t ${
+          className={`space-y-0.5 pt-0.5 border-t ${
             isSengoku ? 'border-amber-900/40' : 'border-dungeon-border'
           }`}
         >
@@ -505,7 +505,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
           <div
             aria-label="Trilha de Poções (marcos em 4, 8 e 12)"
-            className={`px-1.5 py-1 rounded-lg border space-y-1 ${
+            className={`px-1.5 py-0.5 rounded-lg border space-y-0.5 ${
               isSengoku
                 ? 'bg-[#120d0a]/90 border-amber-800/60'
                 : 'bg-dungeon-surface border-dungeon-border'
@@ -527,7 +527,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                           aria-checked={filled}
                           aria-label={`Poção ${slotNum}`}
                           title={`Poção ${slotNum} (cura +2 Vida)`}
-                          className={`h-5 rounded border flex items-center justify-center ${
+                          className={`h-[1.125rem] rounded border flex items-center justify-center ${
                             filled
                               ? 'bg-emerald-900/80 border-emerald-400 text-emerald-100'
                               : 'bg-black/45 border-stone-600/80 text-stone-500'
@@ -538,7 +538,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                               src="/assets/ui/icon-potion-slot-full.webp"
                               alt=""
                               ariaHidden={true}
-                              className="w-4 h-4 object-contain"
+                              className="w-3.5 h-3.5 object-contain"
                               fallback={<Check className="w-2.5 h-2.5 stroke-[3]" />}
                             />
                           ) : (
@@ -546,7 +546,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                               src="/assets/ui/icon-potion-slot-empty.webp"
                               alt=""
                               ariaHidden={true}
-                              className="w-4 h-4 object-contain opacity-45"
+                              className="w-3.5 h-3.5 object-contain opacity-45"
                               fallback={<span className="text-[8px] font-mono leading-none">{slotNum}</span>}
                             />
                           )}
@@ -556,7 +556,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                   </div>
                   <div
                     title={milestone.label}
-                    className={`w-16 h-5 rounded border px-1 flex items-center justify-center gap-1 text-[8px] font-mono font-bold shrink-0 ${
+                    className={`w-16 h-[1.125rem] rounded border px-1 flex items-center justify-center gap-1 text-[8px] font-mono font-bold shrink-0 ${
                       isClaimed
                         ? 'bg-amber-700/75 border-amber-300 text-amber-100'
                         : 'bg-amber-950/45 border-amber-800/60 text-amber-200/90'
@@ -572,7 +572,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
         {/* Forge Workshop — 4-Column Square Image-First Showcase Grid */}
         <div
-          className={`space-y-1.5 pt-1 border-t ${
+          className={`space-y-1 pt-0.5 border-t ${
             isSengoku ? 'border-amber-900/40' : 'border-dungeon-border'
           }`}
         >
@@ -596,7 +596,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
           <div
             aria-label="Acervo de Relíquias Forjadas"
-            className="grid grid-cols-4 gap-1.5"
+            className="grid grid-cols-4 gap-1"
           >
             {RELIC_CATALOG.map((relic) => {
               const progress = getRelicSlotProgress(party, relic.id);
@@ -616,7 +616,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                   }}
                   aria-expanded={isSelected}
                   aria-label={`Detalhes de ${relic.name}: ${relic.shortBonus}`}
-                  className={`relative min-h-[5.25rem] rounded-lg border p-1 flex flex-col items-center justify-between transition-all hover:scale-[1.03] ${
+                  className={`relative min-h-[4.35rem] rounded-lg border p-1 flex flex-col items-center justify-between transition-all hover:scale-[1.03] ${
                     completed
                       ? isSengoku
                         ? 'bg-gradient-to-b from-amber-900/55 to-amber-950/85 border-amber-400/90 shadow-[inset_0_0_10px_rgba(251,191,36,0.2)]'
@@ -663,7 +663,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                         onError={() =>
                           setRelicErrorIds((prev) => ({ ...prev, [relic.id]: true }))
                         }
-                        className={`w-11 h-11 object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.85)] ${
+                        className={`w-9 h-9 object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.85)] ${
                           completed ? 'opacity-100 scale-105' : 'opacity-95'
                         }`}
                       />
@@ -693,7 +693,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
             <div
               role="region"
               aria-live="polite"
-              className={`px-2 py-1.5 rounded-lg border flex items-center justify-between gap-2 text-[10px] leading-snug ${
+              className={`px-2 py-1 rounded-lg border flex items-center justify-between gap-2 text-[10px] leading-snug ${
                 isSengoku
                   ? 'bg-[#19100b] border-amber-600/75 text-amber-100'
                   : 'bg-slate-900 border-sky-700/60 text-slate-200'
@@ -705,7 +705,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                     src={selectedRelic.iconUrl}
                     alt=""
                     aria-hidden="true"
-                    className="w-8 h-8 object-contain shrink-0 drop-shadow"
+                    className="w-7 h-7 object-contain shrink-0 drop-shadow"
                   />
                 )}
                 <div className="min-w-0 flex-1">
@@ -717,7 +717,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                       {selectedRelic.shortBonus}
                     </span>
                   </div>
-                  <p className="text-[9px] opacity-90 leading-tight mt-0.5">
+                  <p className="text-[8.5px] opacity-90 leading-tight mt-0.5 line-clamp-2">
                     {selectedRelic.description}
                   </p>
                 </div>
@@ -757,7 +757,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
           {/* Gems, Minions & Live Score Summary — Unclipped 2-Row Card */}
           <div
-            className={`px-2 py-1 rounded-lg border space-y-1 text-[10px] font-mono tabular-nums ${
+            className={`px-2 py-0.5 rounded-lg border space-y-0.5 text-[10px] font-mono tabular-nums ${
               isSengoku
                 ? 'bg-[#120d0a]/90 border-amber-800/60 text-amber-100'
                 : 'bg-dungeon-surface border-dungeon-border text-stone-200'
@@ -806,7 +806,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
             </div>
 
             <div
-              className={`flex items-center justify-between gap-2 pt-1 border-t ${
+              className={`flex items-center justify-between gap-2 pt-0.5 border-t ${
                 isSengoku ? 'border-amber-900/40' : 'border-dungeon-border'
               }`}
             >
@@ -828,7 +828,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
 
         {/* Tactical Missions — Compact Click-to-Expand */}
         <div
-          className={`space-y-1 pt-1 border-t ${
+          className={`space-y-0.5 pt-0.5 border-t ${
             isSengoku ? 'border-amber-900/40' : 'border-dungeon-border'
           }`}
         >
@@ -854,7 +854,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                   }}
                   aria-expanded={isExpanded}
                   aria-label={`Missão ${m.title}`}
-                  className={`px-1.5 py-1 rounded border text-[9px] font-serif font-bold flex items-center justify-between gap-1 transition-all ${
+                  className={`px-1.5 py-0.5 rounded border text-[9px] font-serif font-bold flex items-center justify-between gap-1 transition-all ${
                     isSengoku
                       ? 'bg-[#e6cf9f] text-[#2a180d] border-[#8b5e34] hover:brightness-105'
                       : 'bg-dungeon-surface border-dungeon-border text-stone-200'

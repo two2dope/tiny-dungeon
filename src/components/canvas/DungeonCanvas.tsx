@@ -213,6 +213,55 @@ const ActionBurst3D: React.FC<{
   );
 };
 
+interface CameraFramingRigProps {
+  cols: number;
+  rows: number;
+  mapId: number;
+  isLedgerOpen: boolean;
+}
+
+const CameraFramingRig: React.FC<CameraFramingRigProps> = ({
+  cols,
+  rows,
+  mapId,
+  isLedgerOpen,
+}) => {
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    if ('isPerspectiveCamera' in camera && typeof camera.setViewOffset === 'function') {
+      const leftInset = isLedgerOpen && size.width >= 1024 ? 376 : 0;
+      const topInset = size.width >= 640 ? 86 : 72;
+      const bottomInset = size.width >= 640 ? 112 : 96;
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        -leftInset / 2,
+        (bottomInset - topInset) / 2,
+        size.width,
+        size.height
+      );
+      camera.updateProjectionMatrix();
+      return () => {
+        if (typeof camera.clearViewOffset === 'function') {
+          camera.clearViewOffset();
+          camera.updateProjectionMatrix();
+        }
+      };
+    }
+    return undefined;
+  }, [camera, size.width, size.height, isLedgerOpen]);
+
+  useEffect(() => {
+    const dimScale = (Math.max(cols, rows) / 4) * 1.15;
+    camera.position.set(10 * dimScale, 14 * dimScale, 10 * dimScale);
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, mapId, cols, rows]);
+
+  return null;
+};
+
 interface DungeonSceneProps {
   onTileSelect: (coord: DungeonCoord) => void;
   hoveredRoom: RoomState | null;
@@ -393,6 +442,7 @@ export const DungeonCanvas: React.FC<DungeonCanvasProps> = ({ isLedgerOpen = fal
   const party = useGameStore((state) => state.party);
   const currentRound = useGameStore((state) => state.currentRound);
   const bossOutcomes = useGameStore((state) => state.bossOutcomes);
+  const isGameOver = useGameStore((state) => state.isGameOver);
   const [hoveredRoom, setHoveredRoom] = useState<RoomState | null>(null);
   const [contextLost, setContextLost] = useState(false);
   const [canvasKey, setCanvasKey] = useState(0);
@@ -450,6 +500,8 @@ export const DungeonCanvas: React.FC<DungeonCanvasProps> = ({ isLedgerOpen = fal
   }
 
   const clearColor = getMapBiome(theme, mapId).clearColor;
+  const { cols, rows } = getMapDimensions(dungeon);
+  const scenePaused = isPaused || isGameOver;
 
   const getRoomPreviewText = (room: RoomState) => {
     const label = formatCoordLabel(room.coord);
@@ -518,7 +570,7 @@ export const DungeonCanvas: React.FC<DungeonCanvasProps> = ({ isLedgerOpen = fal
         key={canvasKey}
         shadows
         dpr={[1, 1.5]}
-        frameloop={isPaused ? 'demand' : 'always'}
+        frameloop={scenePaused ? 'demand' : 'always'}
         camera={{ position: [10, 14, 10], fov: 38 }}
         gl={{ antialias: true, alpha: false, powerPreference: 'default' }}
         onCreated={({ gl, scene }) => {
@@ -533,7 +585,13 @@ export const DungeonCanvas: React.FC<DungeonCanvasProps> = ({ isLedgerOpen = fal
           onTileSelect={stageMove}
           hoveredRoom={hoveredRoom}
           onHoverRoom={setHoveredRoom}
-          isPaused={isPaused}
+          isPaused={scenePaused}
+        />
+        <CameraFramingRig
+          cols={cols}
+          rows={rows}
+          mapId={mapId}
+          isLedgerOpen={isLedgerOpen}
         />
         <OrbitControls
           enableRotate={true}
@@ -541,7 +599,7 @@ export const DungeonCanvas: React.FC<DungeonCanvasProps> = ({ isLedgerOpen = fal
           maxPolarAngle={Math.PI / 2.85}
           minPolarAngle={Math.PI / 5.5}
           minDistance={10}
-          maxDistance={38}
+          maxDistance={48}
           target={[0, 0, 0]}
         />
       </Canvas>

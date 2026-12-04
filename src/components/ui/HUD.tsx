@@ -117,6 +117,8 @@ export const HUD: React.FC<HUDProps> = ({ onToggleLedger, isLedgerOpen }) => {
           <div className="flex items-center gap-1.5 mt-0.5">
             <MapIcon className="w-3 h-3 text-amber-400/90" />
             <select
+              id="hud-map-select"
+              name="mapId"
               aria-label="Selecionar Mapa"
               value={mapId}
               onChange={(e) => {
