@@ -19,7 +19,7 @@ const uiTokenCache = new Map<string, THREE.CanvasTexture>();
 const ofudaCache = new Map<string, THREE.CanvasTexture>();
 
 function cacheKey(theme: ThemeId, mapId = 1): string {
-  return theme === 'sengoku' ? `sengoku:${normalizeMapId(mapId)}` : 'vesperfall';
+  return `${theme}:${normalizeMapId(mapId)}`;
 }
 
 function createCanvasSurface(
@@ -888,7 +888,9 @@ export function getPanoramaTexture(theme: ThemeId, mapId = 1): THREE.CanvasTextu
     ctx.fill();
   }
 
-  const moonX = isSengoku ? 220 + ((normalizeMapId(mapId) * 97) % 620) : 760;
+  const moonX = isSengoku
+    ? 220 + ((normalizeMapId(mapId) * 97) % 620)
+    : 780 - ((normalizeMapId(mapId) * 83) % 520);
   const moonY = 162;
   const moonGlow = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 112);
   moonGlow.addColorStop(0, biome.moonGlowInner);
@@ -946,6 +948,47 @@ export function getPanoramaTexture(theme: ThemeId, mapId = 1): THREE.CanvasTextu
         ctx.closePath();
         ctx.fill();
       }
+    }
+  } else {
+    ctx.fillStyle = biome.pagodaColor;
+    for (const px of [160, 520, 860]) {
+      // Gothic cathedral keep base + side buttresses
+      ctx.fillRect(px - 12, 276, 24, 48);
+      ctx.fillRect(px - 19, 294, 7, 30);
+      ctx.fillRect(px + 12, 294, 7, 30);
+      // Flying buttress shoulders
+      ctx.beginPath();
+      ctx.moveTo(px - 22, 304);
+      ctx.lineTo(px - 12, 286);
+      ctx.lineTo(px - 12, 304);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(px + 22, 304);
+      ctx.lineTo(px + 12, 286);
+      ctx.lineTo(px + 12, 304);
+      ctx.closePath();
+      ctx.fill();
+      // Side pinnacles
+      ctx.beginPath();
+      ctx.moveTo(px - 19, 294);
+      ctx.lineTo(px - 15.5, 275);
+      ctx.lineTo(px - 12, 294);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(px + 12, 294);
+      ctx.lineTo(px + 15.5, 275);
+      ctx.lineTo(px + 19, 294);
+      ctx.closePath();
+      ctx.fill();
+      // Tall pointed central gothic spire + finial
+      ctx.beginPath();
+      ctx.moveTo(px - 11, 276);
+      ctx.lineTo(px, 228);
+      ctx.lineTo(px + 11, 276);
+      ctx.closePath();
+      ctx.fill();
     }
   }
 

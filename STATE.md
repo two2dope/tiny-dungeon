@@ -1,9 +1,9 @@
 # STATE: Tiny Dungeon — The Ember Measure
 
-**Data de Atualização:** 2026-11-18  
-**Status do Projeto:** v1.2.0 Publicado (tag `v1.2.0` enviada a `origin/main`)  
+**Data de Atualização:** 2026-12-06  
+**Status do Projeto:** v1.3.0 Publicado (tag `v1.3.0` enviada a `origin/main`)  
 **Repositório Remoto:** [https://github.com/two2dope/tiny-dungeon](https://github.com/two2dope/tiny-dungeon)  
-**Branch Ativa:** `main` (sincronizada com `origin/main` + tag `v1.2.0`)
+**Branch Ativa:** `main` (sincronizada com `origin/main` + tag `v1.3.0`)
 
 ---
 
@@ -22,9 +22,9 @@ Adaptação digital tática de *Paper Dungeons* em 3D isométrico (*React Three 
 | **7 Mapas Multi-Dimensão & BFS** | `src/engine/dungeon.ts` (`4×4`, `5×5`, `6×5`, `6×6`) | `tests/engine/dungeon.test.ts` | Concluído |
 | **Combate, Missões & Glória** | `src/engine/combat.ts`, `src/engine/scoring.ts` | `tests/engine/combat.test.ts`, `tests/engine/scoring.test.ts` | Concluído |
 | **Store, Economia 3 Dados & Save** | `src/store/gameStore.ts` | `tests/store/gameStore.test.ts`, `tests/integration/gameLoop.test.ts` | Concluído |
-| **Cena 3D, Ambiente 360° & Texturas** | `src/components/canvas/DungeonCanvas.tsx`, `Environment360.tsx`, `Walls3D.tsx`, `proceduralTextures.ts` | `tests/components/DungeonCanvas.test.tsx`, `npm run build` | Concluído |
+| **Cena 3D, Biomas 7×2 & Câmera** | `src/components/canvas/DungeonCanvas.tsx`, `mapBiomes.ts`, `Environment360.tsx`, `Walls3D.tsx`, `proceduralTextures.ts` | `tests/components/DungeonCanvas.test.tsx`, `tests/engine/mapBiomes.test.ts` | Concluído |
 | **Standees 2.5D & Pipeline `.glb`** | `standeeTextures.ts`, `glbRegistry.ts`, `public/assets/*`, `public/models/*.glb` | `tests/engine/standeeTextures.test.ts`, `tests/engine/glbRegistry.test.ts` | Concluído |
-| **HUD Responsiva, Retratos & Makimono** | `src/components/ui/*`, `src/App.tsx` | `tests/components/UI.test.tsx` | Concluído |
+| **HUD 720p, Retratos & Skins UI** | `src/components/ui/*`, `src/styles/gui-skin.css`, `src/App.tsx` (`React.lazy`) | `tests/components/UI.test.tsx`, QA Chrome DevTools | Concluído |
 | **Áudio Procedural (WebAudio)** | `src/audio/soundEngine.ts` | `npm run build` | Concluído |
 | **PWA Offline-First & Contrato** | `public/manifest.webmanifest`, `public/sw.js`, `ARCHITECTURE.md`, `release.md` | `check_project_surface.py --offline --mobile` | Concluído |
 
@@ -32,10 +32,11 @@ Adaptação digital tática de *Paper Dungeons* em 3D isométrico (*React Three 
 
 ## 3. Métricas de Validação e Saúde
 
-- **Vitest Suite (`node ./node_modules/vitest/vitest.mjs run`):** `12` arquivos de teste, `32/32` testes passando (`tests/components/DungeonCanvas.test.tsx` emite aviso `Multiple instances of Three.js being imported` no JSDOM).
-- **TypeScript + Vite Build (`npm run build`):** `tsc` com `0` erros; bundle dividido em `index` (`124.04 kB`), `vendor-r3f` (`300.63 kB`) e `vendor-three` (`690.40 kB`).
+- **Vitest Suite (`node ./node_modules/vitest/vitest.mjs run --maxWorkers=2`):** `15` arquivos de teste, `56/56` testes passando (`tests/components/DungeonCanvas.test.tsx` emite aviso `Multiple instances of Three.js being imported` no JSDOM).
+- **TypeScript + Vite Build (`npm run build`):** `tsc` com `0` erros e **0 warnings de chunk**; shell inicial em `index` (`142.03 kB`), `vendor-react` (`155.35 kB`), e cena 3D carregada sob demanda via `React.lazy` em `DungeonCanvas` (`84.58 kB`), `vendor-r3f` (`156.37 kB`) e `vendor-three` (`690.41 kB`).
+- **Segurança (`npm audit`):** `0` vulnerabilidades (`vitest` `^4.1.12`).
 - **Surface Check (`game-over` `--offline --mobile`):** `[PASS]` com `0 finding(s)`.
-- **Evidência Visual / Browser:** Validada visualmente pelo operador em `http://localhost:4173` para as rodadas visuais de v1.2.0 (standees, retratos, ambiente 360° e texturas); renderização pós-expansão dos mapas M5–M7 validada headless via BFS/Vitest (`[Não verificado]` captura ao vivo para M5–M7).
+- **Evidência Visual / Browser (Chrome DevTools MCP):** Validado ao vivo em `http://localhost:4173` (`1280×720` desktop e `390×844` mobile) para ambos os temas (**Sengoku** `M1`–`M7` e **Vesperfall Obsidian** `M1`/`M3`/`M4`/`M7` + Victory mobile), com `0` erros JS/WebGL/404 e `scrollHeight <= clientHeight` na sidebar.
 
 ---
 

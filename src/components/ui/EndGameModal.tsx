@@ -71,10 +71,10 @@ export const EndGameModal: React.FC = () => {
       className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-50"
     >
       <div
-        className={`w-full max-w-lg p-6 sm:p-8 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.75)] flex flex-col items-center text-center relative bg-no-repeat ${
+        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-8 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.75)] flex flex-col items-center text-center relative bg-no-repeat ${
           isSengoku
             ? 'text-[#24160d] border-2 border-amber-800/80'
-            : 'bg-dungeon-card border-2 border-dungeon-gold/60 text-stone-200'
+            : 'gui-vesperfall-modal text-slate-100'
         }`}
         style={
           isSengoku
@@ -93,12 +93,12 @@ export const EndGameModal: React.FC = () => {
         <h2
           id="certificate-title"
           className={`font-serif text-xl sm:text-2xl font-bold uppercase tracking-widest ${
-            isSengoku ? 'text-[#2b150b]' : 'text-dungeon-gold'
+            isSengoku ? 'text-[#2b150b]' : 'text-amber-200'
           }`}
         >
           Certificado de Glória
         </h2>
-        <p className={`font-mono text-xs mt-0.5 ${isSengoku ? 'text-[#5b3d28]' : 'text-stone-400'}`}>
+        <p className={`font-mono text-xs mt-0.5 ${isSengoku ? 'text-[#5b3d28]' : 'text-slate-400'}`}>
           {dungeon.mapName ?? 'Expedição Concluída'}
         </p>
 
@@ -106,19 +106,19 @@ export const EndGameModal: React.FC = () => {
           className={`my-3 p-3.5 w-full rounded-xl border tabular-nums ${
             isSengoku
               ? 'bg-amber-950/10 border-amber-900/35'
-              : 'bg-dungeon-surface border-dungeon-border'
+              : 'bg-slate-950/75 border-slate-700/75'
           }`}
         >
           <span
             className={`text-xs font-mono uppercase tracking-wider ${
-              isSengoku ? 'text-[#5b3d28]' : 'text-stone-400'
+              isSengoku ? 'text-[#5b3d28]' : 'text-slate-400'
             }`}
           >
             Glória Final Conquistada
           </span>
           <div
             className={`font-serif text-5xl font-black mt-0.5 drop-shadow-sm ${
-              isSengoku ? 'text-red-800' : 'text-dungeon-flame'
+              isSengoku ? 'text-red-800' : 'text-amber-300'
             }`}
           >
             {finalScore.netGlory}
@@ -127,7 +127,7 @@ export const EndGameModal: React.FC = () => {
 
         <div
           className={`w-full space-y-1.5 text-xs font-mono border-t border-b py-2.5 mb-4 tabular-nums ${
-            isSengoku ? 'border-amber-900/35 text-[#2c1a0e]' : 'border-dungeon-border text-stone-300'
+            isSengoku ? 'border-amber-900/35 text-[#2c1a0e]' : 'border-slate-700/75 text-slate-200'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -168,9 +168,15 @@ export const EndGameModal: React.FC = () => {
             </span>
           </div>
           {finalScore.resurrectionPenalties > 0 && (
-            <div className="flex items-center justify-between text-red-700 pt-1 border-t border-red-900/30">
+            <div
+              className={`flex items-center justify-between pt-1 border-t ${
+                isSengoku
+                  ? 'text-red-700 border-red-900/30'
+                  : 'text-rose-400 border-rose-500/30'
+              }`}
+            >
               <span className="flex items-center gap-2">
-                <Skull className="w-4 h-4 text-red-600" /> Ressurreições
+                <Skull className={`w-4 h-4 ${isSengoku ? 'text-red-600' : 'text-rose-400'}`} /> Ressurreições
               </span>
               <span className="font-bold">-{finalScore.resurrectionPenalties} pts</span>
             </div>

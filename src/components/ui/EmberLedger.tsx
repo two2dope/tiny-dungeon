@@ -242,28 +242,28 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
       name: 'Guerreiro',
       portraitUrl: '/assets/ui/portraits/warrior.webp',
       fallbackUrl: '/assets/portraits/hero-warrior.jpg',
-      cardClass: isSengoku ? 'gui-hero-warrior' : 'gui-vesperfall-card',
+      cardClass: isSengoku ? 'gui-hero-warrior' : 'gui-vesperfall-hero-warrior',
     },
     {
       classType: 'mage',
       name: 'Mago',
       portraitUrl: '/assets/ui/portraits/mage.webp',
       fallbackUrl: '/assets/portraits/hero-mage.jpg',
-      cardClass: isSengoku ? 'gui-hero-mage' : 'gui-vesperfall-card',
+      cardClass: isSengoku ? 'gui-hero-mage' : 'gui-vesperfall-hero-mage',
     },
     {
       classType: 'cleric',
       name: 'Clérigo',
       portraitUrl: '/assets/ui/portraits/cleric.webp',
       fallbackUrl: '/assets/portraits/hero-cleric.jpg',
-      cardClass: isSengoku ? 'gui-hero-cleric' : 'gui-vesperfall-card',
+      cardClass: isSengoku ? 'gui-hero-cleric' : 'gui-vesperfall-hero-cleric',
     },
     {
       classType: 'rogue',
       name: 'Ladino',
       portraitUrl: '/assets/ui/portraits/rogue.webp',
       fallbackUrl: '/assets/portraits/hero-rogue.jpg',
-      cardClass: isSengoku ? 'gui-hero-rogue' : 'gui-vesperfall-card',
+      cardClass: isSengoku ? 'gui-hero-rogue' : 'gui-vesperfall-hero-rogue',
     },
   ];
 
@@ -313,7 +313,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
       className={`fixed inset-y-0 left-0 w-[min(23.5rem,94vw)] z-40 flex flex-col justify-between overflow-y-auto overflow-x-hidden no-scrollbar ${
         isSengoku
           ? 'gui-sidebar-panel px-2 py-1.5 text-amber-50'
-          : 'bg-dungeon-bg/95 backdrop-blur-xl border-r border-dungeon-border p-3 shadow-2xl text-stone-200'
+          : 'gui-vesperfall-sidebar px-2 py-1.5 text-slate-100'
       }`}
     >
       <div className="space-y-1">
@@ -322,7 +322,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
           className={`relative flex items-center justify-center rounded-lg px-7 ${
             isSengoku
               ? 'gui-title-banner min-h-[1.9rem] py-0.5'
-              : 'pb-2 border-b border-dungeon-border'
+              : 'gui-vesperfall-title-banner min-h-[1.9rem] py-0.5'
           }`}
         >
           <h2 className="text-center font-serif text-[11px] leading-[1.15] tracking-[0.12em] max-w-[54%] uppercase font-bold text-amber-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
@@ -343,7 +343,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
           className={`px-2 py-0.5 rounded-lg border flex items-center justify-between gap-1.5 tabular-nums ${
             isSengoku
               ? 'bg-[#120d0a]/90 border-amber-800/60 text-amber-100'
-              : 'bg-dungeon-surface border-dungeon-border text-stone-200'
+              : 'bg-slate-950/85 border-slate-700/75 text-slate-100'
           }`}
         >
           <div className="flex items-center gap-1.5 min-w-0">
@@ -508,7 +508,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
             className={`px-1.5 py-0.5 rounded-lg border space-y-0.5 ${
               isSengoku
                 ? 'bg-[#120d0a]/90 border-amber-800/60'
-                : 'bg-dungeon-surface border-dungeon-border'
+                : 'bg-slate-950/85 border-slate-700/75'
             }`}
           >
             {POTION_MILESTONES.map((milestone, rowIdx) => {
@@ -747,7 +747,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
               className={`px-2 py-1 rounded-md border text-[9px] font-mono flex items-center justify-between ${
                 isSengoku
                   ? 'bg-[#120d0a]/75 border-amber-900/45 text-amber-200/75'
-                  : 'bg-dungeon-surface border-dungeon-border text-slate-300'
+                  : 'bg-slate-950/75 border-slate-700/70 text-slate-300'
               }`}
             >
               <span>Toque em uma relíquia acima para inspecionar e forjar</span>
@@ -760,7 +760,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
             className={`px-2 py-0.5 rounded-lg border space-y-0.5 text-[10px] font-mono tabular-nums ${
               isSengoku
                 ? 'bg-[#120d0a]/90 border-amber-800/60 text-amber-100'
-                : 'bg-dungeon-surface border-dungeon-border text-stone-200'
+                : 'bg-slate-950/85 border-slate-700/75 text-slate-100'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -857,7 +857,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
                   className={`px-1.5 py-0.5 rounded border text-[9px] font-serif font-bold flex items-center justify-between gap-1 transition-all ${
                     isSengoku
                       ? 'bg-[#e6cf9f] text-[#2a180d] border-[#8b5e34] hover:brightness-105'
-                      : 'bg-dungeon-surface border-dungeon-border text-stone-200'
+                      : 'bg-slate-900/90 border-slate-600/75 text-slate-100 hover:border-amber-400/60'
                   } ${m.completed ? 'ring-2 ring-emerald-500' : ''} ${
                     isExpanded ? 'ring-2 ring-amber-400' : ''
                   }`}
@@ -887,7 +887,7 @@ export const EmberLedger: React.FC<EmberLedgerProps> = ({ isOpen, onClose }) => 
               className={`px-2 py-1 rounded-md border text-[10px] leading-snug ${
                 isSengoku
                   ? 'bg-[#e8d2a6] border-[#8b5e34] text-[#2a180d]'
-                  : 'bg-dungeon-surface border-sky-700/60 text-stone-200'
+                  : 'bg-slate-950/95 border-sky-700/60 text-slate-100'
               }`}
             >
               <div className="flex items-center justify-between font-serif font-bold">

@@ -88,7 +88,7 @@ export const DiceTray: React.FC = () => {
       className={`relative w-full sm:min-w-[24rem] lg:min-w-[25.5rem] backdrop-blur-md p-2 sm:p-2.5 rounded-xl flex flex-col gap-1 ${
         isSengoku
           ? 'gui-dice-tray'
-          : 'bg-dungeon-surface/90 border border-dungeon-border shadow-2xl'
+          : 'gui-vesperfall-dice-tray'
       }`}
     >
       <div className="flex items-center justify-between text-[11px] font-mono px-1 gap-3 tabular-nums">
@@ -104,7 +104,7 @@ export const DiceTray: React.FC = () => {
         className={`w-full max-w-[26.5rem] grid grid-cols-6 rounded-lg ${
           isSengoku
             ? 'gui-dice-tray-slots aspect-[680/172] pl-[6.7%] pr-[4.8%] pt-[4.0%] pb-[2.2%] gap-0 items-center justify-items-center'
-            : 'p-1.5 gap-1.5 sm:gap-2'
+            : 'gui-vesperfall-dice-slots p-1.5 gap-1.5 sm:gap-2'
         }`}
       >
         {dicePool.dice.map((die) => {
@@ -116,8 +116,8 @@ export const DiceTray: React.FC = () => {
           const slotBaseClass = isSengoku
             ? 'bg-transparent border border-transparent p-0.5 rounded-md'
             : isWhite
-              ? 'bg-stone-200/90 text-stone-950 border border-stone-400 p-1 rounded-lg'
-              : 'bg-stone-950/90 text-amber-100 border border-stone-700 p-1 rounded-lg';
+              ? 'bg-slate-200/95 text-slate-950 border border-slate-400/80 p-1 rounded-lg shadow-inner'
+              : 'bg-slate-950/95 text-amber-100 border border-slate-600/80 p-1 rounded-lg shadow-inner';
 
           return (
             <button

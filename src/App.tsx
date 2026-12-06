@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { DungeonCanvas } from './components/canvas/DungeonCanvas';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { getMapBiome } from './components/canvas/mapBiomes';
 import { HUD } from './components/ui/HUD';
 import { EmberLedger } from './components/ui/EmberLedger';
@@ -10,6 +9,10 @@ import { MilestoneRewardModal } from './components/ui/MilestoneRewardModal';
 import { EndGameModal } from './components/ui/EndGameModal';
 import { useGameStore } from './store/gameStore';
 import { soundEngine } from './audio/soundEngine';
+
+const DungeonCanvas = lazy(() =>
+  import('./components/canvas/DungeonCanvas').then((m) => ({ default: m.DungeonCanvas })),
+);
 
 declare global {
   interface Window {
@@ -151,7 +154,18 @@ export default function App() {
       }`}
     >
       <div className="absolute inset-0 z-0">
-        <DungeonCanvas isLedgerOpen={isLedgerOpen} />
+        <Suspense
+          fallback={
+            <div
+              style={{ backgroundColor: biomeClearColor }}
+              className="w-full h-full flex items-center justify-center text-xs font-mono text-amber-200/70"
+            >
+              Carregando cena 3D...
+            </div>
+          }
+        >
+          <DungeonCanvas isLedgerOpen={isLedgerOpen} />
+        </Suspense>
       </div>
       <div
         aria-hidden="true"

@@ -1,5 +1,25 @@
 # Changelog — Tiny Dungeon
 
+## [v1.3.0] — 2026-12-06
+
+### Adicionado
+- **7 Biomas Visuais em Ambas as Skins (`mapBiomes.ts`, `proceduralTextures.ts`):**
+  - *Sengoku & Nanquim* (`M1`–`M7`): paletas próprias por mapa (musgo/jade, outonal, forja vulcânica, santuário abissal, pavilhão índigo-ouro, arenito/nanquim e cidadela gélida escarlate).
+  - *Vesperfall Obsidian* (`M1`–`M7`): 7 biomas *dark luxury* dedicados (Cripta Obsidiana, Claustro Crepuscular, Forja Basáltica, Santuário Abissal, Nave Astral, Catacumba Lunar e Pináculo Glacial) com horizonte de pináculos góticos e lua variável por mapa.
+  - Skin UI *Vesperfall Obsidian* dedicada em `src/styles/gui-skin.css`, `HUD.tsx`, `EmberLedger.tsx`, `DiceTray.tsx`, `CombatLog.tsx` e `EndGameModal.tsx`.
+- **Otimização de Bundle (`Code-Splitting` 3D):**
+  - `DungeonCanvas` carregado via `React.lazy` + `Suspense` em `src/App.tsx`.
+  - Chunks isolados em `vite.config.ts` (`index` `142.03 kB`, `DungeonCanvas` `84.58 kB`, `vendor-react` `155.35 kB`, `vendor-r3f` `156.37 kB`, `vendor-three` `690.41 kB` assíncrono; zero warnings de chunk).
+- **Polimento 720p, Enquadramento 3D & Física/SFX:**
+  - `EmberLedger` sem rolagem a `1280×720` (`scrollHeight === clientHeight`) mesmo com inspetor de relíquia aberto; grade `2×2` de heróis e `4×2` de relíquias na Forja.
+  - `CameraFramingRig` em `DungeonCanvas.tsx` com `setViewOffset` e zoom adaptativo por dimensão (`4×4` a `6×6`), além de pausa 3D automática no *Game Over*.
+  - `DiceTray` com espaçamento nítido entre os 6 rótulos inferiores; física parabólica do peão e áudio WebAudio em camadas (`soundEngine.ts`).
+
+### Corrigido
+- Atualizado `vitest` para `^4.1.12` resolvendo os 5 alertas do Dependabot (`npm audit`: `0` vulnerabilidades).
+- Eliminados avisos de console (`willReadFrequently: true` em `standeeTextures.ts` e `id`/`name` em `HUD.tsx`), alcançando `0` mensagens/erros no Chrome DevTools.
+- Suíte Vitest ampliada para `15` arquivos e `56/56` testes passando.
+
 ## [v1.2.0] — 2026-11-18
 
 ### Adicionado

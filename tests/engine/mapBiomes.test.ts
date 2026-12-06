@@ -26,10 +26,24 @@ describe('mapBiomes', () => {
     expect(gateColors.size).toBe(7);
   });
 
-  it('preserves a stable Vesperfall visual configuration regardless of mapId', () => {
-    const v1 = getMapBiome('vesperfall', 1);
-    const v7 = getMapBiome('vesperfall', 7);
-    expect(v1.motif).toBe('vesperfall');
-    expect(v7).toEqual(v1);
+  it('gives each of the 7 Vesperfall maps a distinct obsidian/gothic motif, clearColor, floorBase, and gateColor distinct from Sengoku', () => {
+    const mapIds = [1, 2, 3, 4, 5, 6, 7];
+    const biomes = mapIds.map((id) => getMapBiome('vesperfall', id));
+
+    const motifs = new Set(biomes.map((b) => b.motif));
+    const clearColors = new Set(biomes.map((b) => b.clearColor));
+    const floorBases = new Set(biomes.map((b) => b.floorBase));
+    const gateColors = new Set(biomes.map((b) => b.gateColor));
+
+    expect(motifs.size).toBe(7);
+    expect(clearColors.size).toBe(7);
+    expect(floorBases.size).toBe(7);
+    expect(gateColors.size).toBe(7);
+
+    for (const id of mapIds) {
+      expect(getMapBiome('vesperfall', id).clearColor).not.toBe(
+        getMapBiome('sengoku', id).clearColor
+      );
+    }
   });
 });

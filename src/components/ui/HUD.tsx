@@ -94,7 +94,7 @@ export const HUD: React.FC<HUDProps> = ({ onToggleLedger, isLedgerOpen }) => {
       } py-2 sm:py-3 backdrop-blur-md z-20 pointer-events-auto transition-[padding] duration-200 ${
         isSengoku
           ? 'gui-header-bar'
-          : 'bg-dungeon-darkest/90 border-b border-dungeon-border/60'
+          : 'gui-vesperfall-header'
       }`}
     >
       {/* Left: Title, Map Selector & Round */}
@@ -125,7 +125,11 @@ export const HUD: React.FC<HUDProps> = ({ onToggleLedger, isLedgerOpen }) => {
                 soundEngine.play('map');
                 selectMap(Number(e.target.value));
               }}
-              className="bg-[#211711] text-[11px] font-mono text-amber-100 border border-amber-800/70 rounded px-1.5 py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+              className={`text-[11px] font-mono rounded px-1.5 py-0.5 focus-visible:outline focus-visible:outline-2 ${
+                isSengoku
+                  ? 'bg-[#211711] text-amber-100 border border-amber-800/70 focus-visible:outline-amber-400'
+                  : 'bg-slate-950/95 text-slate-100 border border-slate-600/80 focus-visible:outline-sky-400'
+              }`}
             >
               {CANONICAL_MAPS.map((m) => (
                 <option key={m.id} value={m.id}>
