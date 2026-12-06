@@ -18,14 +18,14 @@ export const CombatLog: React.FC = () => {
       className={
         isSengoku
           ? 'gui-scroll-log w-full sm:w-72 h-48 drop-shadow-2xl flex flex-col justify-between'
-          : 'gui-vesperfall-log w-full sm:w-80 max-h-36 sm:max-h-44 backdrop-blur-md p-2.5 sm:p-3 rounded-xl flex flex-col justify-between'
+          : 'gui-vesperfall-log w-full sm:w-72 h-48 drop-shadow-2xl flex flex-col justify-between'
       }
     >
       <div
         className={`flex items-center justify-between pb-1 border-b text-[10px] font-serif uppercase font-bold tracking-wider ${
           isSengoku
             ? 'px-1.5 pt-0.5 border-amber-900/35 text-[#2d1a0d]'
-            : 'border-slate-700/75 font-mono text-slate-300'
+            : 'px-2 pt-0.5 border-slate-600/60 text-amber-200'
         }`}
       >
         <span className="flex items-center gap-1.5">
@@ -40,7 +40,7 @@ export const CombatLog: React.FC = () => {
         aria-live="polite"
         aria-relevant="additions"
         className={`overflow-y-auto overflow-x-hidden no-scrollbar space-y-1 my-1 pr-1 text-[11px] font-mono select-text ${
-          isSengoku ? 'px-1.5 py-0.5 text-[#24160d] font-medium' : 'text-slate-200'
+          isSengoku ? 'px-1.5 py-0.5 text-[#24160d] font-medium' : 'px-2 py-0.5 text-slate-200'
         }`}
       >
         {logs.map((log, idx) => (

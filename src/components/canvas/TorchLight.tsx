@@ -11,6 +11,7 @@ interface TorchLightProps {
   glowColor?: string;
   theme?: ThemeId;
   isPaused?: boolean;
+  showMesh?: boolean;
 }
 
 export const TorchLight: React.FC<TorchLightProps> = ({
@@ -20,6 +21,7 @@ export const TorchLight: React.FC<TorchLightProps> = ({
   glowColor = '#ffb454',
   theme = 'sengoku',
   isPaused = false,
+  showMesh = true,
 }) => {
   const lightRef = useRef<THREE.PointLight>(null);
   const lanternGeom = useGlbGeometry('lantern-pedestal');
@@ -38,11 +40,12 @@ export const TorchLight: React.FC<TorchLightProps> = ({
     <group position={position}>
       <pointLight
         ref={lightRef}
+        position={[0, showMesh ? 0.55 : 0, 0]}
         color={color}
         distance={16}
         decay={1.1}
       />
-      {lanternGeom ? (
+      {showMesh && (lanternGeom ? (
         <group scale={1.35}>
           <mesh geometry={lanternGeom}>
             <meshStandardMaterial
@@ -89,7 +92,7 @@ export const TorchLight: React.FC<TorchLightProps> = ({
             </mesh>
           </group>
         </>
-      )}
+      ))}
     </group>
   );
 };

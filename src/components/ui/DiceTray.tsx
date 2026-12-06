@@ -21,13 +21,13 @@ const DieFaceArtwork: React.FC<{ symbol: DieSymbol; color: DieColor }> = ({
 
   if (!failed) {
     return (
-      <div className="relative w-10 h-10 sm:w-[2.95rem] sm:h-[2.95rem] flex items-center justify-center">
+      <div className="relative w-full h-full flex items-center justify-center">
         <img
           src={getDieSpriteUrl(color, symbol)}
           alt=""
           aria-hidden="true"
           onError={() => setFailed(true)}
-          className="w-10 h-10 sm:w-[2.95rem] sm:h-[2.95rem] object-contain drop-shadow-[0_3px_5px_rgba(0,0,0,0.85)]"
+          className="h-[88%] w-auto max-w-[80%] aspect-square object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)]"
         />
       </div>
     );
@@ -101,68 +101,72 @@ export const DiceTray: React.FC = () => {
       </div>
 
       <div
-        className={`w-full max-w-[26.5rem] grid grid-cols-6 rounded-lg ${
+        className={`relative w-full max-w-[26.5rem] rounded-lg ${
           isSengoku
-            ? 'gui-dice-tray-slots aspect-[680/172] pl-[6.7%] pr-[4.8%] pt-[4.0%] pb-[2.2%] gap-0 items-center justify-items-center'
-            : 'gui-vesperfall-dice-slots p-1.5 gap-1.5 sm:gap-2'
+            ? 'gui-dice-tray-slots aspect-[680/172]'
+            : 'gui-vesperfall-dice-slots aspect-[680/176]'
         }`}
       >
-        {dicePool.dice.map((die) => {
-          const isConsumed = consumedDieIds.includes(die.id);
-          const isDrafted = dicePool.draftedIds.includes(die.id);
-          const isSelected = selectedDieId === die.id;
-          const isWhite = die.color === 'white';
+        <div
+          className={
+            isSengoku
+              ? 'absolute left-[6.4%] right-[5.0%] top-[19.5%] bottom-[32.5%] grid grid-cols-6 items-center justify-items-center'
+              : 'absolute left-[6.5%] right-[6.8%] top-[17.5%] bottom-[16.5%] grid grid-cols-6 items-center justify-items-center'
+          }
+        >
+          {dicePool.dice.map((die) => {
+            const isConsumed = consumedDieIds.includes(die.id);
+            const isDrafted = dicePool.draftedIds.includes(die.id);
+            const isSelected = selectedDieId === die.id;
+            const isWhite = die.color === 'white';
 
-          const slotBaseClass = isSengoku
-            ? 'bg-transparent border border-transparent p-0.5 rounded-md'
-            : isWhite
-              ? 'bg-slate-200/95 text-slate-950 border border-slate-400/80 p-1 rounded-lg shadow-inner'
-              : 'bg-slate-950/95 text-amber-100 border border-slate-600/80 p-1 rounded-lg shadow-inner';
+            const slotBaseClass = 'w-full h-full p-0 bg-transparent border border-transparent rounded-md';
 
-          return (
-            <button
-              key={die.id}
-              type="button"
-              disabled={isConsumed}
-              aria-pressed={isSelected}
-              onMouseEnter={() => {
-                if (!isConsumed) soundEngine.play('hover');
-              }}
-              onClick={() => {
-                soundEngine.play('dice');
-                selectDie(isSelected ? null : die.id);
-                if (!isDrafted) {
-                  stageDraft(die.id);
-                }
-              }}
-              aria-label={`${isWhite ? 'Dado Branco' : 'Dado Negro'}: ${getSymbolLabel(die)}`}
-              title={`${isWhite ? 'Dado Branco' : 'Dado Negro'}: ${getSymbolLabel(die)}`}
-              className={`group touch-target relative flex items-center justify-center transition-all duration-150 ${slotBaseClass} ${
-                isConsumed
-                  ? 'opacity-50 grayscale-[35%] cursor-not-allowed'
-                  : isSelected
-                    ? 'ring-2 ring-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.75)] -translate-y-0.5 scale-[1.06]'
-                    : isDrafted
-                      ? 'ring-1 ring-amber-400/75 hover:-translate-y-0.5 hover:scale-[1.04]'
-                      : 'opacity-95 hover:opacity-100 hover:-translate-y-0.5 hover:scale-[1.04]'
-              }`}
-            >
-              {isConsumed && (
-                <div className="absolute -top-1 -right-1 bg-emerald-500 text-black rounded-full p-0.5 z-20 shadow">
-                  <CheckCircle2 className="w-3 h-3 stroke-[3]" />
-                </div>
-              )}
+            return (
+              <button
+                key={die.id}
+                type="button"
+                disabled={isConsumed}
+                aria-pressed={isSelected}
+                onMouseEnter={() => {
+                  if (!isConsumed) soundEngine.play('hover');
+                }}
+                onClick={() => {
+                  soundEngine.play('dice');
+                  selectDie(isSelected ? null : die.id);
+                  if (!isDrafted) {
+                    stageDraft(die.id);
+                  }
+                }}
+                aria-label={`${isWhite ? 'Dado Branco' : 'Dado Negro'}: ${getSymbolLabel(die)}`}
+                title={`${isWhite ? 'Dado Branco' : 'Dado Negro'}: ${getSymbolLabel(die)}`}
+                className={`group touch-target relative flex items-center justify-center transition-all duration-150 ${slotBaseClass} ${
+                  isConsumed
+                    ? 'opacity-50 grayscale-[35%] cursor-not-allowed'
+                    : isSelected
+                      ? 'ring-2 ring-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.75)] -translate-y-0.5 scale-[1.06]'
+                      : isDrafted
+                        ? 'ring-1 ring-amber-400/75 hover:-translate-y-0.5 hover:scale-[1.04]'
+                        : 'opacity-95 hover:opacity-100 hover:-translate-y-0.5 hover:scale-[1.04]'
+                }`}
+              >
+                {isConsumed && (
+                  <div className="absolute -top-1 -right-1 bg-emerald-500 text-black rounded-full p-0.5 z-20 shadow">
+                    <CheckCircle2 className="w-3 h-3 stroke-[3]" />
+                  </div>
+                )}
 
-              <DieFaceArtwork symbol={die.symbol} color={die.color} />
-            </button>
-          );
-        })}
+                <DieFaceArtwork symbol={die.symbol} color={die.color} />
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Aligned 6-column caption strip matching exact tray compartment centers */}
       <div
         className={`w-full max-w-[26.5rem] grid grid-cols-6 ${
-          isSengoku ? 'pl-[6.7%] pr-[4.8%] gap-1' : 'px-1.5 gap-1.5 sm:gap-2'
+          isSengoku ? 'pl-[6.4%] pr-[5.0%] gap-1' : 'pl-[6.5%] pr-[6.8%] gap-1'
         } text-[9px] font-mono tracking-tight text-amber-200/85 text-center capitalize`}
       >
         {dicePool.dice.map((die) => (

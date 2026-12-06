@@ -332,6 +332,8 @@ const DungeonScene: React.FC<DungeonSceneProps> = ({
   const torchMain = biome.torchMain;
   const torchAlt = biome.torchAlt;
   const torchCenter = biome.torchCenter;
+  const lanternPad = tileSize / 2 + 0.38;
+  const lanternY = 0.36;
 
   return (
     <group position={[-centerOffsetX, 0, -centerOffsetZ]}>
@@ -350,11 +352,11 @@ const DungeonScene: React.FC<DungeonSceneProps> = ({
         shadow-camera-bottom={-22}
       />
 
-      <TorchLight position={[-0.3, 1.15, -0.3]} intensity={4.2} color={torchMain} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
-      <TorchLight position={[(cols - 1) * tileSize + 0.3, 1.15, -0.3]} intensity={4.2} color={torchAlt} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
-      <TorchLight position={[-0.3, 1.15, (rows - 1) * tileSize + 0.3]} intensity={4.2} color={torchAlt} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
-      <TorchLight position={[(cols - 1) * tileSize + 0.3, 1.15, (rows - 1) * tileSize + 0.3]} intensity={4.2} color={torchMain} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
-      <TorchLight position={[centerOffsetX, 2.1, centerOffsetZ]} intensity={4.2} color={torchCenter} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
+      <TorchLight position={[-lanternPad, lanternY, -lanternPad]} intensity={4.2} color={torchMain} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
+      <TorchLight position={[(cols - 1) * tileSize + lanternPad, lanternY, -lanternPad]} intensity={4.2} color={torchAlt} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
+      <TorchLight position={[-lanternPad, lanternY, (rows - 1) * tileSize + lanternPad]} intensity={4.2} color={torchAlt} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
+      <TorchLight position={[(cols - 1) * tileSize + lanternPad, lanternY, (rows - 1) * tileSize + lanternPad]} intensity={4.2} color={torchMain} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} />
+      <TorchLight position={[centerOffsetX, 2.1, centerOffsetZ]} intensity={4.2} color={torchCenter} glowColor={biome.lanternGlow} theme={theme} isPaused={isPaused} showMesh={false} />
 
       <AmbientMotes color={biome.moteColor} secondaryColor={biome.moteSecondaryColor} isPaused={isPaused} />
       <Environment360 theme={theme} mapId={mapId} tileSize={tileSize} cols={cols} rows={rows} isPaused={isPaused} />

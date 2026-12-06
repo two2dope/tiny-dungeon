@@ -71,10 +71,10 @@ export const EndGameModal: React.FC = () => {
       className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-50"
     >
       <div
-        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-8 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.75)] flex flex-col items-center text-center relative bg-no-repeat ${
+        className={`w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.75)] flex flex-col items-center text-center relative bg-no-repeat ${
           isSengoku
-            ? 'text-[#24160d] border-2 border-amber-800/80'
-            : 'gui-vesperfall-modal text-slate-100'
+            ? 'p-5 sm:p-8 text-[#24160d] border-2 border-amber-800/80'
+            : 'px-7 py-6 sm:px-10 sm:py-8 gui-vesperfall-modal text-slate-100'
         }`}
         style={
           isSengoku
@@ -187,17 +187,17 @@ export const EndGameModal: React.FC = () => {
           <button
             type="button"
             onClick={exportCertificatePng}
-            className="touch-target gui-btn-gold flex items-center justify-center gap-1.5 py-2.5 px-3 font-mono font-bold text-xs uppercase rounded-xl"
+            className="touch-target gui-btn-gold flex items-center justify-center gap-1.5 py-2.5 px-4 sm:px-5 font-mono font-bold text-[11px] sm:text-xs leading-tight uppercase rounded-xl"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             Exportar PNG
           </button>
           <button
             type="button"
             onClick={() => resetGame()}
-            className="touch-target gui-btn-crimson flex items-center justify-center gap-1.5 py-2.5 px-3 font-serif font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg"
+            className="touch-target gui-btn-crimson flex items-center justify-center gap-1.5 py-2.5 px-5 sm:px-6 font-serif font-bold text-[11px] sm:text-xs leading-tight uppercase tracking-wider rounded-xl shadow-lg"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             Nova Aventura
           </button>
         </div>
